@@ -1,0 +1,202 @@
+/* ==========================================================================
+   🎨 1. الألوان المتوهجة والخلفية الديناميكية (Cyberpunk Style)
+   ========================================================================== */
+:root {
+    --neon-primary: #a855f7;    /* نيون بنفسجي سحري */
+    --neon-secondary: #3b82f6;  /* نيون أزرق سيبر */
+    --neon-accent: #10b981;     /* نيون أخضر مضيء */
+    --bg-card: rgba(15, 23, 42, 0.75); /* زجاج داكن شفاف */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --danger: #ef4444;
+    --transition-bounce: cubic-bezier(0.68, -0.6, 0.32, 1.6); /* ارتداد مطاطي */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+}
+
+body {
+    /* خلفية متدرجة بتتحرك أوتوماتيك لإعطاء روح للموقع */
+    background: linear-gradient(-45deg, #090d16, #1e1b4b, #111827, #2e1065);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 95px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   🎬 2. جميع تكتلات الأنميشن المجنونة (@keyframes)
+   ========================================================================== */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes elasticEntrance {
+    0% { opacity: 0; transform: translateY(50px) scale(0.85) rotate(-1deg); }
+    70% { opacity: 0.9; transform: translateY(-8px) scale(1.02); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+
+@keyframes floatEffect {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.6); }
+    70% { box-shadow: 0 0 20px 12px rgba(168, 85, 247, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
+}
+
+/* ==========================================================================
+   🧭 3. وتنسيق عناصر الواجهة (Navbar & Pages)
+   ========================================================================== */
+.navbar {
+    position: fixed; top: 0; right: 0; left: 0; height: 75px;
+    background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 5%; border-bottom: 1px solid rgba(168, 85, 247, 0.2); z-index: 1000;
+}
+
+.logo { font-size: 22px; font-weight: 900; color: #fff; text-shadow: 0 0 10px var(--neon-primary); }
+.nav-links { list-style: none; display: flex; gap: 8px; }
+
+.nav-item {
+    cursor: pointer; color: var(--text-muted); font-weight: 600;
+    padding: 10px 18px; border-radius: 12px; transition: 0.3s;
+    display: flex; align-items: center; gap: 8px;
+}
+.nav-item:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.nav-item.active {
+    color: white; background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+.cart-badge { background: var(--danger); color: white; font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: bold; }
+
+/* تبديل الصفحات بـ الأنميشن المرن */
+.page { display: none; padding: 20px 5% 60px 5%; }
+.page.active {
+    display: block;
+    animation: elasticEntrance 0.7s var(--transition-bounce) forwards;
+}
+
+/* ==========================================================================
+   🏠 4. تصاميم الكروت والـ 3D Hover المطور
+   ========================================================================== */
+.hero-banner {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(59, 130, 246, 0.2));
+    border: 1px solid rgba(168, 85, 247, 0.3); backdrop-filter: blur(10px);
+    color: white; padding: 60px 40px; border-radius: 24px; text-align: center; margin-bottom: 40px;
+}
+.hero-banner h1 { font-size: 38px; margin-bottom: 15px; font-weight: 900; }
+.floating-element { display: inline-block; animation: floatEffect 4s ease-in-out infinite; }
+
+.btn-shop {
+    background: #fff; color: #000; border: none; padding: 15px 35px; font-size: 16px;
+    font-weight: 800; border-radius: 14px; cursor: pointer; transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+.btn-shop:hover { transform: scale(1.08); box-shadow: 0 0 25px rgba(255, 255, 255, 0.6); }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+
+.feature-card {
+    background: var(--bg-card); padding: 30px 20px; border-radius: 20px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: transform 0.4s var(--transition-bounce), box-shadow 0.4s;
+}
+/* تأثير الـ 3D عند الـ Hover */
+.feature-card:hover {
+    transform: translateY(-12px) rotateX(5deg) scale(1.03);
+    border-color: var(--neon-secondary);
+    box-shadow: 0 15px 30px rgba(59, 130, 246, 0.25);
+}
+.feature-card i { font-size: 40px; color: var(--neon-secondary); margin-bottom: 15px; display: inline-block; }
+.stat-number { font-size: 28px; font-weight: 800; color: #fff; margin-top: 10px; text-shadow: 0 0 5px var(--neon-secondary); }
+
+/* ==========================================================================
+   🛍️ 5. شبكة المتجر وكروت المنتجات المتأخرة زمنياً
+   ========================================================================== */
+.section-title { text-align: center; margin-bottom: 40px; }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+
+.product-card {
+    background: var(--bg-card); border-radius: 24px; padding: 25px;
+    border: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform 0.4s var(--transition-bounce), border-color 0.3s, box-shadow 0.3s;
+}
+.product-card:hover {
+    transform: translateY(-12px) scale(1.04); border-color: var(--neon-primary);
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.3);
+}
+
+.prod-img-box {
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.08));
+    height: 180px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 60px; margin-bottom: 20px;
+}
+.product-card .price { font-size: 22px; font-weight: 800; color: var(--neon-secondary); margin-bottom: 20px; text-shadow: 0 0 5px rgba(59, 130, 246, 0.3); }
+
+.btn-add-cart {
+    background: linear-gradient(135deg, var(--neon-secondary), var(--neon-primary));
+    color: white; border: none; padding: 14px; width: 100%; border-radius: 14px; font-weight: 700; cursor: pointer;
+    transition: 0.3s; animation: pulseGlow 2.5s infinite;
+}
+.btn-add-cart:hover { filter: brightness(1.2); transform: scale(1.02); }
+
+/* ==========================================================================
+   🏢 6. أنظمة الجداول والمشتريات الشفافة
+   ========================================================================== */
+.management-container, .cart-container { display: grid; grid-template-columns: 1.1fr 1.9fr; gap: 30px; align-items: start; }
+@media (max-width: 992px) { .management-container, .cart-container { grid-template-columns: 1fr; } }
+
+.form-section, .table-section, .cart-items-section, .checkout-section {
+    background: var(--bg-card); padding: 30px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05);
+}
+.cart-container { grid-template-columns: 1.7fr 1.3fr; }
+
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: var(--text-muted); }
+.input-group input, .input-group select {
+    width: 100%; padding: 13px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 15px; transition: 0.3s;
+}
+.input-group input:focus { outline: none; border-color: var(--neon-secondary); box-shadow: 0 0 10px rgba(59, 130, 246, 0.4); }
+
+.btn-primary-neon {
+    background: none; border: 2px solid var(--neon-secondary); color: #fff; padding: 13px;
+    width: 100%; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s;
+}
+.btn-primary-neon:hover { background: var(--neon-secondary); box-shadow: 0 0 15px var(--neon-secondary); }
+
+table { width: 100%; border-collapse: collapse; text-align: right; }
+th, td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+th { background: rgba(0,0,0,0.2); color: var(--text-muted); }
+
+.btn-delete { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 18px; transition: 0.2s; }
+.btn-delete:hover { transform: scale(1.2); }
+
+.quantity-controls button { background: rgba(255,255,255,0.1); border: none; width: 32px; height: 32px; color: #fff; cursor: pointer; border-radius: 8px; font-weight: bold; }
+.quantity-controls button:hover { background: var(--neon-secondary); }
+
+.summary-details { background: rgba(0,0,0,0.2); padding: 20px; border-radius: 16px; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.03); }
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.summary-row.total { font-size: 22px; font-weight: 800; color: #fff; margin-top: 15px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.1); text-shadow: 0 0 8px var(--neon-accent); }
+
+.btn-checkout-neon { width: 100%; background: var(--neon-accent); color: #000; border: none; padding: 15px; font-size: 16px; font-weight: 800; border-radius: 12px; cursor: pointer; transition: 0.3s; }
+.btn-checkout-neon:hover { background: #14d495; box-shadow: 0 0 20px var(--neon-accent); transform: translateY(-2px); }
+
+/* الـ Toast المنبثق بنظام سلايد وسرعة خاطفة */
+.toast {
+    position: fixed; top: 90px; left: 25px; background: rgba(15, 23, 42, 0.95); border: 1px solid var(--neon-primary);
+    color: white; padding: 15px 30px; border-radius: 14px; font-weight: 600; display: none; z-index: 2000;
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3); animation: slideLeft 0.4s var(--transition-bounce);
+}
+@keyframes slideLeft { from { transform: translateX(-110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }

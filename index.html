@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنصة الذكية فائقة الحركة</title>
+    <!-- أيقونات بوتسترايب شيك جداً -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- ربط ملف الستاينل الخارجي -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 🧭 الهيدر والنظام الحركي للتنقل -->
+    <header class="navbar">
+        <div class="logo"><i class="bi bi-lightning-charge-fill animate-pulse"></i> تكنو سيستم</div>
+        <nav>
+            <div class="nav-links">
+                <div class="nav-item active" onclick="switchPage('home-page', this)"><i class="bi bi-house"></i> الرئيسية</div>
+                <div class="nav-item" onclick="switchPage('products-page', this)"><i class="bi bi-shop"></i> المتجر</div>
+                <div class="nav-item" onclick="switchPage('books-page', this)"><i class="bi bi-book"></i> الكتب</div>
+                <div class="nav-item" onclick="switchPage('users-page', this)"><i class="bi bi-people"></i> المستخدمين</div>
+                <div class="nav-item" onclick="switchPage('cart-page', this)">
+                    <i class="bi bi-cart3"></i> العربة <span id="cart-count" class="cart-badge">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- مكان رسائل التنبيه النيون المنبثقة -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ================= 🏠 1. الصفحة الرئيسية ================= -->
+    <main id="home-page" class="page active">
+        <section class="hero-banner">
+            <h1>أهلاً بك في منصتك الرقمية الشاملة 🔥</h1>
+            <p>تابع نظام إدارة المشتريات، الكتب، والمستخدمين من مكان واحد بكل سهولة وبأعلى كفاءة حركية وبصرية.</p>
+            <div class="floating-element">
+                <button class="btn-shop" onclick="triggerPageSwitch('products-page')">اذهب للتسوق الآن 🛍️</button>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card" onclick="triggerPageSwitch('products-page')">
+                <i class="bi bi-box-seam"></i>
+                <h3>المنتجات المتوفرة</h3>
+                <p id="stats-products-count" class="stat-number">6 منتجات</p>
+            </div>
+            <div class="feature-card" onclick="triggerPageSwitch('books-page')">
+                <i class="bi bi-journals"></i>
+                <h3>إجمالي الكتب</h3>
+                <p id="stats-books-count" class="stat-number">0</p>
+            </div>
+            <div class="feature-card" onclick="triggerPageSwitch('users-page')">
+                <i class="bi bi-people-fill"></i>
+                <h3>المستخدمين المسجلين</h3>
+                <p id="stats-users-count" class="stat-number">0</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= 🛍️ 2. صفحة المتجر الإلكتروني ================= -->
+    <main id="products-page" class="page">
+        <div class="section-title">
+            <h2>🔥 أحدث الأجهزة والمنتجات التكنولوجية</h2>
+            <p>منتجات أصلية 100% مع ضمان حقيقي سنتين وتأثيرات بصرية خارقة</p>
+        </div>
+        <div class="products-grid" id="products-container">
+            <!-- المنتجات بتنزل هنا ديناميكياً من الـ JS -->
+        </div>
+    </main>
+
+    <!-- ================= 📚 3. صفحة إدارة الكتب ================= -->
+    <main id="books-page" class="page">
+        <div class="management-container">
+            <div class="form-section">
+                <h2><i class="bi bi-plus-circle"></i> إضافة كتاب جديد</h2>
+                <form id="bookForm">
+                    <div class="input-group">
+                        <label>عنوان الكتاب</label>
+                        <input type="text" id="bookTitle" required placeholder="مثال: هياكل البيانات وخوارزمياتها">
+                    </div>
+                    <div class="input-group">
+                        <label>اسم المؤلف</label>
+                        <input type="text" id="bookAuthor" required placeholder="مثال: د. محمود وليد">
+                    </div>
+                    <button type="submit" class="btn-primary-neon">إضافة الكتاب للسيستم</button>
+                </form>
+            </div>
+            <div class="table-section">
+                <h2><i class="bi bi-list-ul"></i> قائمة الكتب الحالية</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>العنوان</th>
+                                <th>المؤلف</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksTableBody">
+                            <!-- صفوف الكتب هنا -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= 👥 4. صفحة إدارة المستخدمين ================= -->
+    <main id="users-page" class="page">
+        <div class="management-container">
+            <div class="form-section">
+                <h2><i class="bi bi-person-plus"></i> تسجيل مستخدم جديد</h2>
+                <form id="userForm">
+                    <div class="input-group">
+                        <label>اسم المستخدم</label>
+                        <input type="text" id="userName" required placeholder="مثال: أحمد محمد علي">
+                    </div>
+                    <div class="input-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="userEmail" required placeholder="name@example.com">
+                    </div>
+                    <button type="submit" class="btn-primary-neon">تسجيل العضوية</button>
+                </form>
+            </div>
+            <div class="table-section">
+                <h2><i class="bi bi-person-lines-fill"></i> الأعضاء المسجلين</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- صفوف الأعضاء هنا -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= 🛒 5. صفحة العربة والدفع ================= -->
+    <main id="cart-page" class="page">
+        <div class="cart-container">
+            <div class="cart-items-section">
+                <h2><i class="bi bi-cart-check"></i> عناصر سلة الشراء</h2>
+                <div id="cart-empty-msg" class="empty-cart">عربتك فارغة حالياً.. اذهب للمتجر وأضف منتجاتك المفضلة!</div>
+                <div id="cart-items-list">
+                    <!-- عناصر الكارت هنا -->
+                </div>
+            </div>
+
+            <div class="checkout-section">
+                <h2><i class="bi bi-receipt"></i> ملخص الحساب النهائي</h2>
+                <div class="summary-details">
+                    <div class="summary-row"><span>المجموع الفرعي:</span> <span id="subtotal-val">0 ج.م</span></div>
+                    <div class="summary-row"><span>مصاريف الشحن:</span> <span id="shipping-val">50 ج.م</span></div>
+                    <div class="summary-row total"><span>الإجمالي الكلي:</span> <span id="total-val">0 ج.م</span></div>
+                </div>
+
+                <form id="checkoutForm">
+                    <h3><i class="bi bi-truck"></i> تفاصيل الشحن</h3>
+                    <div class="input-group">
+                        <label>الاسم بالكامل</label>
+                        <input type="text" required placeholder="اكتب اسم المستلم الفعلي...">
+                    </div>
+                    <div class="input-group">
+                        <label>العنوان بالتفصيل</label>
+                        <input type="text" required placeholder="المحافظة، المدينة، اسم الشارع ورقم الشقة...">
+                    </div>
+                    <div class="input-group">
+                        <label>رقم الموبايل</label>
+                        <input type="tel" required placeholder="01xxxxxxxxx">
+                    </div>
+                    <div class="input-group">
+                        <label>طريقة الدفع المفضل</label>
+                        <select id="payment-method">
+                            <option value="cod">الدفع نقداً عند الاستلام (COD)</option>
+                            <option value="card">بطاقة ائتمانية / فيزا / ماستر كارد</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-checkout-neon">تأكيد شحن الطلبية الآن 🚀</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ربط ملف الـ Javascript الخارجي -->
+    <script src="script.js"></script>
+</body>
+</html>
